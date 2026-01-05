@@ -1,0 +1,180 @@
+/* clinical_management_system/css/doctor_styles.css - New file for doctor-specific scheduling styles */
+
+/* Schedule Form Container - Main card-like container */
+.schedule-form-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Softer, larger shadow */
+    margin: 30px auto; /* Centered with top/bottom margin */
+    padding: 30px; /* More padding inside the card */
+    max-width: 700px; /* Max width for readability */
+    overflow: hidden; /* Contains floats */
+}
+
+/* Section Header - Consistent across the application if possible (reused from patient_styles) */
+/* .section-header { ... } */
+/* .section-header i { ... } */
+/* .section-header h3 { ... } */
+
+/* Form Input Group Styling */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.schedule-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.schedule-form-container input[type="time"],
+.schedule-form-container select,
+.schedule-form-container input[type="number"] {
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.schedule-form-container input:focus,
+.schedule-form-container select:focus {
+    border-color: #4361ee;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Action Buttons within forms (Save, Delete) */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: flex-end; /* Align buttons to the right */
+}
+
+.save-schedule-button {
+    background-color: #28a745; /* Green */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.save-schedule-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* The delete-schedule-button was moved to small-action-button.delete-button in patient_styles.css for reusability.
+   You can keep it here if it's only for this page and distinct.
+   For consistency, it's now covered by .small-action-button.delete-button in patient_styles.css
+*/
+/*
+.delete-schedule-button {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    gap: 5px;
+}
+
+.delete-schedule-button:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+*/
+
+/* Schedule Table Styling */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+.schedule-table th, .schedule-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.schedule-table th {
+    background-color: #f8f8f8;
+    color: #333;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.schedule-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.no-schedule-found {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Back button at the bottom of form pages (reused from patient_styles) */
+/* .back-to-dashboard-btn { ... } */
+
+
+/* Message styling (success/error messages) - assuming these are in style.css or patient_styles.css */
+/* .message-container { ... } */
+/* .message { ... } */
+/* .message.success { ... } */
+/* .message.error { ... } */
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .schedule-form-container {
+        padding: 20px;
+    }
+    .section-header { /* Reused from patient_styles for consistency */
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .section-header h3 { /* Reused from patient_styles for consistency */
+        font-size: 24px;
+    }
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .save-schedule-button { /* No small action buttons here for schedule form save */
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header i { /* Reused from patient_styles for consistency */
+        font-size: 28px;
+    }
+    .section-header h3 { /* Reused from patient_styles for consistency */
+        font-size: 22px;
+    }
+    /* .submit-appointment-button (from patient_styles) */
+    .schedule-table th, .schedule-table td {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,112 @@
+/* clinical_management_system/css/pharmacist_dashboard.css */
+
+.dashboard-intro-text {
+    text-align: center;
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.dashboard-card-grid {
+    display: grid;
+    /* Two columns for medium screens, one for small, auto-fit for large */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Space between cards */
+    margin-top: 30px;
+    padding: 20px; /* Padding around the grid */
+    background-color: #f8faff; /* Light background for the grid area */
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05); /* Subtle inner shadow */
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1); /* More prominent shadow */
+    padding: 30px;
+    text-align: center;
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit text color */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    min-height: 200px; /* Ensure cards have a minimum height */
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px); /* Lift effect on hover */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+    background-color: #f0f4ff; /* Light blue tint on hover */
+}
+
+.card-icon {
+    font-size: 4em; /* Large icon size */
+    color: #4361ee; /* Primary brand color */
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    font-size: 1em;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .dashboard-card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust min-width */
+        gap: 25px;
+    }
+    .card-icon {
+        font-size: 3.5em;
+    }
+    .card-title {
+        font-size: 1.6em;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-card-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically on small screens */
+        gap: 20px;
+        padding: 15px;
+    }
+    .dashboard-card {
+        padding: 25px;
+    }
+    .card-icon {
+        font-size: 3em;
+    }
+    .card-title {
+        font-size: 1.4em;
+    }
+    .card-description {
+        font-size: 0.95em;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-intro-text {
+        font-size: 1em;
+        margin-bottom: 30px;
+    }
+    .dashboard-card {
+        padding: 20px;
+        min-height: 180px;
+    }
+    .card-icon {
+        font-size: 2.5em;
+    }
+    .card-title {
+        font-size: 1.3em;
+    }
+}

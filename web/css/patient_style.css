@@ -1,0 +1,542 @@
+/* patient_css/patient_styles.css - COMPLETE FILE CONTENT */
+
+/* General Card Layout */
+.profile-card-container,
+.appointments-section,
+.schedule-form-container { /* Added schedule-form-container to use card styling */
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Softer, larger shadow */
+    margin-bottom: 30px;
+    padding: 30px; /* More padding inside the card */
+    overflow: hidden; /* Clear floats/contain content */
+}
+
+/* Header for sections */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e0e0; /* Lighter border */
+    padding-bottom: 15px;
+}
+
+.section-header i {
+    font-size: 32px;
+    color: #4361ee; /* Primary color for icons */
+}
+
+.section-header h3 {
+    font-size: 28px;
+    color: #333;
+    margin: 0; /* Remove default margin */
+    font-weight: 600;
+}
+
+/* Profile Specific Layout for the new design */
+.profile-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Two columns, responsive */
+    gap: 20px 30px; /* Row and column gap */
+}
+
+.profile-detail-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    border-bottom: 1px dashed #f0f0f0; /* Subtle separator */
+}
+
+/* Remove bottom border for the last items in the grid, per column layout */
+.profile-details-grid > div:nth-last-child(-n + 2) .profile-detail-item {
+    border-bottom: none;
+}
+/* If there's only one column (mobile), only the very last item shouldn't have a border */
+@media (max-width: 768px) {
+    .profile-detail-item {
+        border-bottom: 1px dashed #f0f0f0; /* Always show border on single column items except the very last */
+    }
+    .profile-details-grid > div:last-child .profile-detail-item {
+        border-bottom: none;
+    }
+}
+
+
+.profile-detail-item .label {
+    font-weight: 600;
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.profile-detail-item .value {
+    font-size: 17px;
+    color: #333;
+    word-wrap: break-word; /* Ensure long text wraps */
+}
+
+/* Adjustments for existing elements to fit new card style */
+.profile-section .profile-details p { /* Remove old styling for p tags if any */
+    margin-bottom: 0;
+}
+
+/* Appointments Table & General Table Styling (reused for Schedules) */
+.data-table-container { /* Wrapper for tables if needed for specific table-wide styling */
+    width: 100%;
+    overflow-x: auto; /* Enable horizontal scrolling on small screens */
+}
+
+.appointments-table,
+.schedule-table { /* Apply to both appointment and schedule tables */
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.appointments-table th, .appointments-table td,
+.schedule-table th, .schedule-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.appointments-table th,
+.schedule-table th {
+    background-color: #f8f8f8;
+    color: #333;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.appointments-table tbody tr:hover,
+.schedule-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.no-appointments,
+.no-schedule-found { /* Shared styling for empty states */
+    text-align: center;
+    padding: 30px;
+    font-size: 18px;
+    color: #777;
+    background-color: #f9f9f9; /* Lighter background for no-data */
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Dashboard Action Buttons Container */
+.dashboard-actions {
+    display: flex;
+    justify-content: flex-end; /* Align to the right */
+    gap: 15px; /* Space between buttons */
+    margin-top: 20px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.action-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-button.primary-button {
+    background-color: #28a745; /* Green - similar to book appointment */
+    color: white;
+}
+
+.action-button.primary-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.action-button.secondary-button {
+    background-color: #007bff; /* Blue for the new button */
+    color: white;
+}
+
+.action-button.secondary-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Common Button Styles (Book Appointment) - old name for a general button */
+.book-appointment-button {
+    background-color: #28a745; /* Green for new appointment/schedule */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex; /* Align icon and text */
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.book-appointment-button i {
+    font-size: 20px;
+}
+
+.book-appointment-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* Appointment Form Styles */
+.appointment-form-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 700px; /* Slightly wider for the form */
+    margin: 30px auto;
+    text-align: left;
+}
+
+.appointment-form-container h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #333;
+    font-weight: 600;
+    text-align: center;
+}
+
+.appointment-form-container .input-group {
+    margin-bottom: 20px;
+}
+
+.appointment-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.appointment-form-container input[type="date"],
+.appointment-form-container select,
+.appointment-form-container textarea {
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.appointment-form-container input:focus,
+.appointment-form-container select:focus,
+.appointment-form-container textarea:focus {
+    border-color: #4361ee;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.doctor-availability-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Flexible columns for doctors */
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.doctor-card {
+    background-color: #f0f4ff; /* Lighter background for doctor cards */
+    border: 1px solid #e0e7ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.doctor-card h4 {
+    font-size: 20px;
+    color: #4361ee;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.doctor-card p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Center time slots */
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.time-slot-button {
+    background-color: #e0e7ff; /* Light blue for available slots */
+    color: #4361ee;
+    padding: 10px 15px;
+    border: 1px solid #4361ee;
+    border-radius: 20px; /* Pill shape */
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    font-size: 14px;
+    min-width: 100px; /* Minimum width for consistency */
+}
+
+.time-slot-button:hover:not(.booked) {
+    background-color: #4361ee;
+    color: white;
+}
+
+.time-slot-button.booked {
+    background-color: #f8d7da; /* Light red for booked slots */
+    color: #721c24; /* Darker red text */
+    border-color: #f5c6cb;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.time-slot-button.selected {
+    background-color: #4361ee;
+    color: white;
+    border-color: #364fc7;
+    font-weight: 600;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3); /* Glow effect */
+}
+
+.submit-appointment-button {
+    background-color: #28a745; /* Green for booking */
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.submit-appointment-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* Action buttons within forms (e.g., Save Schedule, Delete Schedule) - these are from schedule_time.php originally, keeping for consistency */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: flex-end; /* Align buttons to the right */
+}
+
+.save-schedule-button {
+    background-color: #28a745; /* Green */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.save-schedule-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* Small action buttons for tables (e.g., View, Edit, Delete) */
+.small-action-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 2px; /* Small margin for multiple buttons */
+}
+
+.small-action-button.view-button {
+    background-color: #007bff;
+    color: white;
+}
+.small-action-button.view-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+.small-action-button.delete-button { /* Reused for schedule_time.php delete button */
+    background-color: #dc3545;
+    color: white;
+}
+.small-action-button.delete-button:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+
+/* Back buttons */
+.back-button,
+.back-to-dashboard-btn { /* Apply to both dashboard and form specific back buttons */
+    background-color: #6c757d; /* Grey for back button */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    /* float: right; /* Use this if you want it strictly right-aligned always */
+}
+
+.back-button:hover,
+.back-to-dashboard-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Message styling (success/error messages) */
+.message-container {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .profile-card-container,
+    .appointments-section,
+    .appointment-form-container,
+    .schedule-form-container {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .section-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .section-header h3 {
+        font-size: 24px;
+    }
+    .profile-details-grid {
+        grid-template-columns: 1fr; /* Single column on smaller screens */
+    }
+    .profile-detail-item {
+        border-bottom: 1px dashed #f0f0f0; /* Always show border on single column */
+    }
+    .profile-detail-item:last-child {
+        border-bottom: none;
+    }
+    .doctor-availability-grid {
+        grid-template-columns: 1fr; /* Single column for doctors */
+    }
+    .time-slots {
+        justify-content: center; /* Ensure time slots remain centered */
+    }
+    .time-slot-button {
+        width: auto; /* Allow buttons to size naturally */
+        flex-grow: 1; /* Make them fill available space */
+    }
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch; /* Stretch buttons to full width */
+    }
+    .save-schedule-button,
+    .small-action-button { /* Apply to small action buttons too */
+        width: 100%; /* Full width for buttons in stacked layout */
+        justify-content: center; /* Center text and icon */
+    }
+    .dashboard-actions { /* New: for dashboard buttons */
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: stretch; /* Make them full width */
+    }
+    .action-button { /* New: for dashboard buttons */
+        justify-content: center; /* Center content when stacked */
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header i {
+        font-size: 28px;
+    }
+    .section-header h3 {
+        font-size: 22px;
+    }
+    .book-appointment-button,
+    .submit-appointment-button,
+    .action-button { /* General button adjustments */
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+    .back-button,
+    .back-to-dashboard-btn {
+        width: 100%;
+        justify-content: center;
+        float: none; /* Remove float for full width */
+    }
+    .time-slot-button {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    .appointments-table th, .appointments-table td,
+    .schedule-table th, .schedule-table td {
+        padding: 8px 10px; /* Reduce padding for smaller screens */
+        font-size: 13px;
+    }
+    .small-action-button { /* Smaller for tight spaces */
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+}

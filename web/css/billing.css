@@ -1,0 +1,353 @@
+/*
+ * Billing Page Specific Styles
+ * This file should be included AFTER style.css in manage_billing.php
+ */
+
+/* General container for the billing page */
+.billing-container {
+    background-color: #ffffff; /* White background */
+    padding: 30px;
+    border-radius: 12px; /* Consistent with other form/card styles */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    max-width: 1000px; /* Limits width for better readability */
+    margin: 0 auto; /* Centers the container within main-content */
+}
+
+/* Header for the billing section */
+.billing-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0; /* Light border */
+    display: flex;
+    align-items: center;
+}
+
+.billing-header h2 {
+    font-size: 28px; /* Slightly larger for main heading */
+    margin: 0;
+    color: #333; /* Darker text */
+    font-weight: 600;
+}
+
+.billing-header h2 i {
+    margin-right: 12px;
+    font-size: 32px; /* Larger icon */
+    color: #4361ee; /* Primary color from your style.css */
+}
+
+/* Customer Info Section */
+.customer-info {
+    display: grid; /* Use grid for responsive layout */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Two columns, responsive */
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.customer-info .info-group {
+    /* Styles are handled by the general input-group in style.css,
+       which would be applied to form-group.
+       If .info-group needs specific styling, add here. */
+}
+
+
+/* Medicine Form Section */
+.medicine-form {
+    margin-bottom: 30px;
+    padding: 25px;
+    border: 1px dashed #aeb8f7; /* Lighter dashed border using your existing color scheme */
+    border-radius: 10px;
+    background-color: #f9fbfd; /* Very light background for this section */
+}
+
+.medicine-form h3 {
+    display: flex;
+    align-items: center;
+    color: #4361ee; /* Primary color for section heading */
+    font-size: 22px; /* Consistent heading size */
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.medicine-form h3 i {
+    margin-right: 10px;
+    font-size: 24px;
+}
+
+/* Styles for the medicine search and suggestions (from your provided code) */
+.form-row {
+    display: flex; /* Use flex for flexible row of inputs */
+    flex-wrap: wrap; /* Allow items to wrap to next line on smaller screens */
+    gap: 15px; /* Space between form groups */
+    margin-bottom: 20px; /* Added from your provided CSS */
+    align-items: flex-end; /* Align elements to the bottom of the row */
+}
+
+.form-row .form-group {
+    position: relative; /* Essential for positioning suggestions list */
+    flex: 1; /* Allow form groups to grow and shrink */
+    min-width: 180px; /* Minimum width before wrapping */
+    margin-bottom: 0; /* Override general margin-bottom */
+}
+
+/* Adjust button placement for better alignment */
+.form-row .form-group button {
+    margin-top: 25px; /* Align with input fields due to label */
+    align-self: flex-end; /* Align the button to the bottom of its flex cell */
+    min-width: unset; /* Allow button to shrink */
+    flex: none; /* Do not allow button to grow/shrink with other inputs */
+    width: auto; /* Allow button to take natural width */
+}
+
+#medicine-search {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd; /* Adjusted border color to be consistent */
+    border-radius: 8px; /* Consistent border radius */
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.suggestions-list {
+    position: absolute;
+    top: 100%; /* Position below the input */
+    left: 0;
+    /* right: 0; - Removed as width: 100% is sufficient */
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100; /* Ensure it's above other elements, higher than 10 for safety */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 0 0 8px 8px; /* Consistent border radius */
+    width: 100%; /* Ensure it matches the input width */
+}
+
+.suggestion-item {
+    padding: 12px 15px; /* Adjusted padding to be consistent */
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 15px; /* Consistent font size */
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: #f0f2f5; /* Light hover background */
+}
+
+/* Ensure the available stock input is also styled - ONLY IF YOU HAVE IT IN HTML */
+/* If you removed #available-stock from HTML as per previous request, this rule is not needed */
+#available-stock {
+    background-color: #e9ecef; /* Light gray to indicate readonly */
+    color: #495057;
+    /* Ensure it has same input styling as others from style.css */
+    padding: 10px 12px; /* Consistent with other inputs */
+    border: 1px solid #ddd; /* Consistent border */
+    border-radius: 8px; /* Consistent border radius */
+}
+
+
+/* Medicines Table */
+.medicines-table {
+    width: 100%;
+    border-collapse: separate; /* Allows border-radius on cells if needed */
+    border-spacing: 0; /* Remove space between cells */
+    margin-bottom: 30px;
+    background-color: #fff;
+    border-radius: 8px; /* Rounded corners for the table container */
+    overflow: hidden; /* Ensures rounded corners are visible */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.medicines-table thead th {
+    background-color: #4361ee; /* Primary color for table header */
+    color: #fff;
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.medicines-table tbody td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f0f0; /* Lighter border for rows */
+    color: #555;
+    font-size: 15px;
+}
+
+.medicines-table tbody tr:last-child td {
+    border-bottom: none; /* No border for the last row */
+}
+
+.medicines-table tbody tr:nth-child(even) {
+    background-color: #fbfbfc; /* Slight alternate row shading */
+}
+
+.medicines-table tbody tr:hover {
+    background-color: #eef1f5; /* Hover effect for rows */
+}
+
+/* Action buttons within table (e.g., delete) */
+.medicines-table .btn-danger {
+    padding: 8px 12px; /* Smaller padding for table buttons */
+    font-size: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 6px;
+}
+.medicines-table .btn-danger i {
+    margin-right: 0; /* Remove margin for smaller button icon */
+}
+
+
+/* Summary Section */
+.summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Align summary details to the right */
+    margin-bottom: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    width: 100%; /* Take full width of summary container */
+    max-width: 350px; /* Limit summary width */
+    margin-bottom: 12px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.summary-item.total {
+    font-size: 1.8em; /* Larger for total */
+    font-weight: 700;
+    color: #4361ee; /* Primary color for total */
+    border-top: 3px solid #4361ee; /* Stronger border for total */
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.summary-label {
+    flex-basis: 50%;
+    text-align: left;
+}
+
+.summary-value {
+    flex-basis: 50%;
+    text-align: right;
+}
+
+/* Action Buttons (Print, Save, Refresh) */
+.text-right {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.text-right .btn {
+    margin-left: 15px;
+    padding: 12px 25px;
+    font-size: 1.05em;
+    font-weight: 600;
+    border-radius: 8px; /* Consistent button styling */
+}
+
+.text-right .btn i {
+    margin-right: 10px;
+}
+
+/* Custom button styles for billing */
+.btn-primary { /* Save Bill */
+    background-color: #4361ee;
+    border-color: #4361ee;
+}
+.btn-primary:hover {
+    background-color: #364fc7;
+    border-color: #364fc7;
+}
+
+.print-btn {
+    background-color: #6c757d; /* Grey */
+    border-color: #6c757d;
+    color: #fff;
+}
+.print-btn:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+#refresh-form-btn { /* Specific style for refresh */
+    background-color: #17a2b8 !important; /* Blue-green */
+    border-color: #17a2b8 !important;
+    color: white;
+}
+#refresh-form-btn:hover {
+    background-color: #138496 !important;
+    border-color: #117a8b !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .billing-container {
+        padding: 20px;
+    }
+    .customer-info, .form-row {
+        grid-template-columns: 1fr; /* Stack columns on smaller screens */
+        gap: 15px;
+    }
+    .form-row .form-group:last-child {
+        width: 100%; /* Make add button full width */
+    }
+    .billing-header h2 {
+        font-size: 24px;
+    }
+    .billing-header h2 i {
+        font-size: 28px;
+    }
+    .medicine-form h3 {
+        font-size: 20px;
+    }
+    .summary-item {
+        max-width: 100%; /* Allow summary to take full width */
+    }
+    .text-right {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .text-right .btn {
+        margin-left: 0;
+        margin-bottom: 10px; /* Space between stacked buttons */
+        width: 100%; /* Full width buttons */
+    }
+}
+
+@media (max-width: 576px) {
+    .billing-container {
+        padding: 15px;
+    }
+    .billing-header h2 {
+        font-size: 22px;
+    }
+    .medicine-form {
+        padding: 15px;
+    }
+    .medicines-table thead th, .medicines-table tbody td {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    .summary-item {
+        font-size: 1em;
+    }
+    .summary-item.total {
+        font-size: 1.5em;
+    }
+}

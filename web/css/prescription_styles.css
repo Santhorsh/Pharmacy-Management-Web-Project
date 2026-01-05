@@ -1,0 +1,310 @@
+/* clinical_management_system/css/prescription_styles.css */
+
+.prescription-form-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 800px; /* Wider for prescription form */
+    overflow: hidden;
+}
+
+/* General form styling for this page */
+.prescription-form-container .section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+.prescription-form-container .section-header i {
+    font-size: 32px;
+    color: #4361ee;
+}
+
+.prescription-form-container .section-header h3 {
+    font-size: 28px;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Patient ID Search Form */
+.patient-id-search-form {
+    display: flex;
+    align-items: flex-end; /* Align input and button */
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0; /* Separator */
+}
+
+.patient-id-search-form .input-group {
+    flex-grow: 1; /* Allows input to take up more space */
+    margin-bottom: 0; /* Remove default margin */
+}
+
+.patient-id-search-form label {
+    margin-bottom: 5px; /* Adjust label spacing */
+}
+
+.patient-id-search-form input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.search-patient-button {
+    background-color: #4361ee;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-patient-button:hover {
+    background-color: #364fc7;
+    transform: translateY(-2px);
+}
+
+/* Patient Information Display */
+.patient-info-display {
+    background-color: #f8faff; /* Light blue background */
+    border: 1px solid #e0e7ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.patient-info-display h4 {
+    font-size: 22px;
+    color: #4361ee;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #d3e0ff;
+    padding-bottom: 10px;
+}
+
+.patient-info-display .info-item {
+    display: flex;
+    margin-bottom: 10px;
+    flex-wrap: wrap; /* Allow wrapping */
+}
+
+.patient-info-display .info-item .label {
+    font-weight: 600;
+    color: #555;
+    flex-basis: 150px; /* Fixed width for labels */
+    min-width: 120px; /* Minimum width for label */
+}
+
+.patient-info-display .info-item .value {
+    color: #333;
+    flex-grow: 1; /* Value takes remaining space */
+    word-wrap: break-word;
+}
+
+/* Form Separator */
+.form-separator {
+    border: 0;
+    border-top: 1px dashed #e0e0e0;
+    margin: 30px 0;
+}
+
+/* Input Group Styling (general for the main form) */
+.create-prescription-form .input-group {
+    margin-bottom: 15px;
+}
+
+.create-prescription-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.create-prescription-form input[type="text"],
+.create-prescription-form input[type="number"],
+.create-prescription-form textarea {
+    width: calc(100% - 24px); /* Account for padding */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.create-prescription-form input:focus,
+.create-prescription-form textarea:focus {
+    border-color: #4361ee;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Required field indicator */
+.input-group .required {
+    color: #dc3545; /* Red */
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+
+/* Medicine Fields Section */
+#medicine-fields-container {
+    border: 1px dashed #cceeff; /* Light blue dashed border */
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background-color: #fefeff;
+}
+
+.medicine-item {
+    background-color: #fdfdfd;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    position: relative; /* For remove button positioning */
+}
+
+.medicine-item:not(:last-child) {
+    margin-bottom: 20px; /* More space between medicine items */
+}
+
+.remove-medicine-button {
+    background-color: #dc3545; /* Red */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 15px;
+    float: right; /* Position to the right */
+}
+
+.remove-medicine-button:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+.add-medicine-button {
+    background-color: #17a2b8; /* Teal/light blue */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.add-medicine-button:hover {
+    background-color: #138496;
+    transform: translateY(-2px);
+}
+
+/* Submit Button */
+.submit-prescription-button {
+    background-color: #28a745; /* Green */
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%; /* Full width */
+    margin-top: 30px;
+}
+
+.submit-prescription-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* No Patient Selected / Empty State */
+.no-patient-selected {
+    text-align: center;
+    padding: 30px;
+    font-size: 18px;
+    color: #777;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px dashed #ddd;
+}
+
+/* Reusing back button from doctor_styles or patient_styles, if not, define here */
+/* .back-to-dashboard-btn { ... } */
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .prescription-form-container {
+        padding: 20px;
+    }
+    .patient-id-search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-patient-button {
+        width: 100%;
+        justify-content: center;
+    }
+    .patient-info-display .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .patient-info-display .info-item .label {
+        margin-bottom: 5px;
+        flex-basis: auto;
+    }
+    .remove-medicine-button {
+        width: 100%;
+        float: none;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .prescription-form-container .section-header h3 {
+        font-size: 24px;
+    }
+    .submit-prescription-button {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+    .add-medicine-button {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+    .create-prescription-form input,
+    .create-prescription-form textarea {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
